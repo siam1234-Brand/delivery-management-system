@@ -1,222 +1,124 @@
-# 🚚 Delivery Management System
+<div align="center">
 
-## <img width="30" height="20" alt="image" src="https://github.com/user-attachments/assets/a0a0e969-3d80-4199-aebf-bbc9b417f12e" />American International University–Bangladesh (AIUB)  
-**Department:** Computer Science  
-**Course:** CSC2210 – Object Oriented Programming 2  
-**Semester:** Summer 2024–2025  
-**Section:** R  
-**Group:** 05  
+# Delivery Management System
 
+Desktop application for shipments, payments and delivery tracking, with a separate workspace for each role
 
-## Supervised by:
-- **Mehedi Sayed**  
-  Programmer, SDD  
-  Email: [sayedmehedi@aiub.edu](mailto:sayedmehedi@aiub.edu)  
-  American International University–Bangladesh (AIUB)
+<img alt="C#" src="https://img.shields.io/badge/C%23-512BD4?style=flat-square&logo=dotnet&logoColor=white"> <img alt="WinForms" src="https://img.shields.io/badge/Windows_Forms-0078D4?style=flat-square"> <img alt="SQL Server" src="https://img.shields.io/badge/SQL_Server-A91D22?style=flat-square"> <img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-2EA44F?style=flat-square">
 
+</div>
 
-## Developed by:
-- **Mohammad Ali Masud**  
-  Email: [23-51676-2@student.aiub.edu](mailto:23-51676-2@student.aiub.edu)
-  
-- **Md. Mahabubur Rahaman Siam**  
-  Email: [23-51706-2@student.aiub.edu](mailto:23-51706-2@student.aiub.edu)
-  
-- **Sumaiya Naeem Mohammed**  
-  Email: [23-54378-3@student.aiub.edu](mailto:23-54378-3@student.aiub.edu)
+<div align="center">
+<img src="https://github.com/user-attachments/assets/90780cf6-9310-45be-8dd7-cd2f306b3eec" alt="Login page" width="720">
+</div>
 
+## Overview
 
----
+The system connects sellers, customers, carriers, employees and an administrator through one SQL Server database. A seller creates a shipment, an employee checks the payment and assigns a carrier, the carrier updates the delivery status, and the customer follows it.
 
-## 🧩 Project Overview
-The **Delivery Management System** is a desktop-based logistics platform built with **C# (WinForms)** and **SQL Server** to manage shipments, payments, and delivery tracking between sellers and customers.  
-It automates delivery operations by connecting multiple user roles — **Admin, Employee, Carrier, and Client** — within one integrated database system.
+## What each role can do
 
-For More detailes And images refer to the [ProjectReport](./ProjectReport.pdf) included in this repository.
+| Role | Create | View | Update | Delete |
+|---|---|---|---|---|
+| **Admin** | Employees, carriers, routes | All records | Payment, tracking, assignments | Employees, carriers, shipments |
+| **Employee** | Shipments, carriers | All shipments | Payment, route, carrier assignment | Shipments |
+| **Carrier** | | Assigned shipments | Tracking, own profile | |
+| **Seller** | Shipments | Own shipments | Own profile | Own account |
+| **Customer** | | Linked shipments | Own profile | Own account |
 
----
+## Screens
 
-## 🎯 Objectives
-- Develop a real-life logistics management application using **Object-Oriented Programming concepts**.  
-- Integrate a **Graphical User Interface (GUI)** with a **relational database**.  
-- Implement **role-based access control** for secure and efficient operations.  
-- Automate shipment creation, payment validation, and delivery tracking.
+<details open>
+<summary><b>Seller and customer</b></summary>
+<br>
 
----
+<img src="https://github.com/user-attachments/assets/bcb63eba-a4a3-48e3-9bcb-90c0fbe4b4c7" alt="Client dashboard" width="720">
 
-## 🧱 System Features
+<img src="https://github.com/user-attachments/assets/991f52ad-8092-4d94-b8ef-c6f1e72fba9a" alt="Client shipments" width="720">
 
-### 👨‍💼 Admin
-- Manage employees, carriers, and shipment data.  
-- View and edit all records (except client accounts).  
-- Oversee payment verification and delivery status updates.  
+<img src="https://github.com/user-attachments/assets/8a64b593-2ffb-4036-ae65-5683a0b76cac" alt="Client tracking" width="720">
 
-### 🧑‍🔧 Employee
-- Verify payments and assign carriers to shipments.  
-- Manage operational logistics (carriers, routes, shipments).  
-- Update tracking and payment information.  
+<img src="https://github.com/user-attachments/assets/5f633439-a871-46bd-93b2-3785bb099a5e" alt="Sign-up page" width="720">
 
-### 🚚 Carrier
-- View assigned shipments.  
-- Update delivery status (Pending → In Transit → Delivered).  
+</details>
 
-### 🧑‍💻 Client (Seller)
-- Create and view shipment orders.  
-- Automatically generate routes and estimated delivery times.  
-- Edit personal account information.  
+<details>
+<summary><b>Employee and payments</b></summary>
+<br>
 
-### 🧍 Customer (Receiver)
-- Track shipments linked to their Client ID.  
-- Register and manage account information securely.  
+<img src="https://github.com/user-attachments/assets/02759bf6-4772-461d-9d72-dc3b51e515a9" alt="Employee dashboard" width="720">
 
----
+<img src="https://github.com/user-attachments/assets/5432cc32-15c3-4dae-947b-bb70eaf97033" alt="Employee form" width="720">
 
-## 🗂️ Database Schema
+<img src="https://github.com/user-attachments/assets/48a4bf5f-5e5a-4d94-aae7-ea1fb6307573" alt="Payment management" width="720">
 
-| Table | Key Fields | Description |
-|-------|-------------|--------------|
-| **SignUp** | ClientID (PK) | Stores seller and customer data |
-| **Login** | UserID (PK) | Stores admin, employee, and carrier credentials |
-| **Shipment** | ShipmentID (PK), ClientID (FK), CarrierID (FK), RouteID (FK) | Core shipment table |
-| **Route** | RouteID (PK) | Stores pickup and destination data |
-| **Payment** | PaymentID (PK), ShipmentID (FK) | Tracks payment information |
+</details>
+
+<details>
+<summary><b>Carrier</b></summary>
+<br>
+
+<img src="https://github.com/user-attachments/assets/2b0d9fef-6ffa-406e-b983-ddb30cdab321" alt="Carrier panel" width="720">
+
+<img src="https://github.com/user-attachments/assets/f288dfe1-5c5d-4020-80e5-9108fa10f316" alt="Carrier shipments" width="720">
+
+</details>
+
+<details>
+<summary><b>Admin and routes</b></summary>
+<br>
+
+<img src="https://github.com/user-attachments/assets/a23d8ea1-e803-4048-8c27-fb72d700c985" alt="Admin panel" width="720">
+
+<img src="https://github.com/user-attachments/assets/ec6e2d54-14b2-4742-ab18-198c1d00b6b0" alt="Route management" width="720">
+
+</details>
+
+## Database
+
+<div align="center">
+<img src="https://github.com/user-attachments/assets/fb12cc6b-4c40-4cc4-b77b-a5f2207f3d06" alt="Entity relationship diagram" width="720">
+</div>
+
+| Table | Keys | Stores |
+|---|---|---|
+| **SignUp** | ClientID (PK) | Sellers and customers |
+| **Login** | UserID (PK) | Admin, employee and carrier accounts |
+| **Shipment** | ShipmentID (PK), ClientID, CarrierID, RouteID (FK) | Shipments |
+| **Route** | RouteID (PK) | Pickup and destination |
+| **Payment** | PaymentID (PK), ShipmentID (FK) | Payments |
 | **Carrier** | CarrierID (PK), UserID (FK) | Carrier details |
 | **Employee** | EmployeeID (PK), UserID (FK) | Employee details |
 
+## Run it
+
+1. Clone the repository and open `SMS_system_cSHARP-PROJECT/LOGIN.sln` in Visual Studio.
+2. Restore `smsSystem.bak` in SQL Server ([video guide](https://www.youtube.com/watch?v=btePFK-5gpM)).
+3. Set the connection string in `Dbhelper.cs`.
+4. Run the project. The login form opens first.
+
+The sample database has demo accounts for testing:
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | sumaiya@gmail.com | 1234 |
+| Employee | siam@gmail.com | 1234@ |
+| Carrier | david@gmail.com | 12345 |
+
+For a client account, use the sign-up page.
+
+This is a course project. Passwords are stored as plain text and queries are built from strings, so do not use it with real data.
+
+## Team
+
+Mohammad Ali Masud, Md. Mahabubur Rahaman Siam and Sumaiya Naeem Mohammed (Group 05), supervised by Mehedi Sayed.
+
+CSC2210 Object Oriented Programming 2, American International University-Bangladesh (AIUB), Summer 2024-25. The [project report](./ProjectReport.pdf) has the full design and queries.
+
 ---
 
-## 🧠 Role Permissions
+<div align="center">
 
-| Role | Create | View | Update | Delete |
-|------|---------|------|---------|---------|
-| **Admin** | Employees, Carriers, Routes | All Records | Payment, Tracking, Assignments | Employees, Carriers, Shipments |
-| **Employee** | Shipments, Carriers | All Shipments | Payment, Route, Carrier Assignment | Shipments |
-| **Carrier** | – | Assigned Shipments | Tracking, Profile | – |
-| **Seller (Client)** | Shipments | Own Shipments | Profile | Account |
-| **Customer (Client)** | – | Linked Shipments | Profile | Account |
+<a href="https://github.com/siam1234-Brand">Md. Mahabubur Rahaman Siam</a> | <a href="https://www.linkedin.com/in/md-mahabubur-rahaman-siam-47a283380">LinkedIn</a>
 
-## 🔹 Login Credentials
-| Role     | Email                                     | Password |
-| -------- | ----------------------------------------- | -------- |
-| Admin    | sumaiya@gmail.com                         | 1234     |
-| Employee | siam@gmail.com                            | 1234@    |
-| Carrier  | david@gmail.com                           | 12345    |
-| Client   | mohammadalimasud11@gmail.com              | 12345    |
-
----
-## ER DIAGRAM
-<img width="940" height="638" alt="image" src="https://github.com/user-attachments/assets/fb12cc6b-4c40-4cc4-b77b-a5f2207f3d06" />
-
-## 💾 Example SQL Queries
-
-**SELECT QUERY:**
-1.	SELECT * FROM Signup WHERE Email = {email};
-2.	SELECT Password FROM Signup WHERE Email = '{Email}';
-3.	select * from Payments;
-4.	SELECT PaymentStatus FROM Shipment WHERE ShipmentId = txtId.Text;
-5.	SELECT ClientId FROM SignUp WHERE Email='{staticWelcome.email}';
-6.	select distinct Origin from Route;
-7.	SELECT Role, Name FROM Signup WHERE Email = '{email}' AND Password = '{password}'";
-8.	$"SELECT * FROM Signup WHERE Email = '{email}'";
-9.	"SELECT * FROM employee WHERE EmployeeId =" + Id;
-10.	$"SELECT * FROM Signup WHERE Email = '{email}'";
-    
-**UPDATE QUERY:**
-1.	UPDATE SignUp SET + "Password = '" + password + "', " + "DateOfBirth = '" + dob + "', " + "Gender = '" + gender + "', " + "ClientContact = '" + contact + "', " + "Address = '" + address + "' " + "WHERE ClientId = " + ClientId;
-2.	UPDATE Shipment SET TrackingStatus='" + cmbTrackingStatus.SelectedItem + "',TypeOfGoods='" + txtGoods.Text  + "',EstimatedDeliveryTime='" + dateTimePicker1.Value + "',Carrier='" + cmbCarrier.SelectedValue + "' WHERE ShipmentId=" + txtId.Text;
-3.	$"UPDATE Carrier SET Name='{name}', Password='{password}', DateOfBirth='{dob:yyyy-MM-dd}', Gender='{gender}', Contact='{contact}', Address='{address}' WHERE LoginId = {Id}";
-
-**INSERT QUERY:**
-1.	INSERT INTO SignUp (Name, Email, Password,DateOfBirth,Gender,ClientContact,Address, Role) " + $"VALUES ('{name}', '{email}', '{password}', '{dob:yyyy-MM-dd}', '{gender}' , '{contact}', '{address}','Client')";
-2.	INSERT INTO SignUp (Name, Email, Role) "+ $"VALUES ('{RName}', '{REmail}', 'Client')";
-3.	INSERT INTO Route (Origin,Destination) " VALUES ('{Origin}','{Destination}')";
-4.	INSERT INTO Employee(LoginId,Name,Email,Password,DateOfBirth,Gender,Contact,Address)" +$"Values('{Id}','{Name}', '{email}', '{Password}', '{dob}','{gender}','{Contact}','{Address}')";
-
-**DELETE QUERY:**
-1.	delete from Shipment where ShipmentId=" + txtId.Text;
-2.	$"DELETE FROM Payments WHERE PaymentID={txtPaymentId.Text}";
-3.	delete from LOGIN where UserId= + Id;
-4.	$"DELETE FROM Signup WHERE Email = '{email}'";
-
-
-### 🖼️ UI Screenshots
-
-## Login Page
-<img width="940" height="504" alt="image" src="https://github.com/user-attachments/assets/90780cf6-9310-45be-8dd7-cd2f306b3eec" />
-
-
-## Sign Up Page
-<img width="940" height="720" alt="image" src="https://github.com/user-attachments/assets/5f633439-a871-46bd-93b2-3785bb099a5e" />
-
-
-## Client Dashboard (Seller & Customer Views)
-<img width="940" height="501" alt="image" src="https://github.com/user-attachments/assets/bcb63eba-a4a3-48e3-9bcb-90c0fbe4b4c7" />
-
-<img width="940" height="501" alt="image" src="https://github.com/user-attachments/assets/991f52ad-8092-4d94-b8ef-c6f1e72fba9a" />
-
-<img width="940" height="499" alt="image" src="https://github.com/user-attachments/assets/8a64b593-2ffb-4036-ae65-5683a0b76cac" />
-
-
-
-
-## Employee Dashboard
-<img width="940" height="502" alt="image" src="https://github.com/user-attachments/assets/02759bf6-4772-461d-9d72-dc3b51e515a9" />
-
-<img width="940" height="725" alt="image" src="https://github.com/user-attachments/assets/5432cc32-15c3-4dae-947b-bb70eaf97033" />
-
-
-## Payment Management
-<img width="940" height="501" alt="image" src="https://github.com/user-attachments/assets/48a4bf5f-5e5a-4d94-aae7-ea1fb6307573" />
-
-
-## Carrier Panel
-<img width="940" height="598" alt="image" src="https://github.com/user-attachments/assets/2b0d9fef-6ffa-406e-b983-ddb30cdab321" />
-
-
-<img width="940" height="497" alt="image" src="https://github.com/user-attachments/assets/f288dfe1-5c5d-4020-80e5-9108fa10f316" />
-
-
-## Route Management
-<img width="940" height="567" alt="image" src="https://github.com/user-attachments/assets/ec6e2d54-14b2-4742-ab18-198c1d00b6b0" />
-
-
-## Admin Panel
-<img width="940" height="503" alt="image" src="https://github.com/user-attachments/assets/a23d8ea1-e803-4048-8c27-fb72d700c985" />
-
-
-#### ⚙️ Technologies Used
-
-Language: C# (.NET Framework, WinForms)
-
-Database: Microsoft SQL Server 2014/2022
-
-IDE: Visual Studio
-
-Design Pattern: Layered architecture (UI, Logic, Database)
-
-## 🏁 How to Run
-
-Clone this repository:
-
-git clone https://github.com/siam1234-Brand/Delivery-Management-System_cSharp-Project
-
-
-Open the project in Visual Studio.
-
-Restore the SQL Server database using the provided smsSystem.bak.
-
-Tutorial For Restore: https://www.youtube.com/watch?v=btePFK-5gpM
-
-Configure the connection string in DbHelper.cs.
-
-Run the project — the login form will appear as the starting window.
-
-## 📚 Learning Outcome
-
-This project demonstrates how object-oriented design, GUI-based data operations, and database integration can be combined to build a complete real-world system.
-It strengthened our understanding of modular programming, data validation, and system verification in a C# environment.
-
-## 📄 License
-
-This project is developed for educational purposes under AIUB. Feel free to fork and modify for your own learning and experimentation.
-All rights reserved © OBJECT ORIENTED PROGRAMMING 2 [R]_Group 5_Project Team.
+</div>
